@@ -15,7 +15,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#eceef1,#111417);--panel:light-dark(#ffffff,#1a1e23);--panel2:light-dark(#f5f6f8,#20252b);--ink:light-dark(#15181c,#e7e9ec);--mut:light-dark(#5b646e,#9ba4ae);--line:light-dark(#d9dde2,#2d333b);--side:#1c2126;--side2:#262c33;--acc:#ffc21a;--acc2:light-dark(#8a6400,#ffd45c);--ok:light-dark(#18794a,#4cc387);--warn:light-dark(#9a5b00,#f0b14a);--bad:light-dark(#b42318,#ff7b6e);--okb:light-dark(#e3f5ea,#183326);--warnb:light-dark(#fff1d6,#3a2c12);--badb:light-dark(#fde6e3,#3d1d1a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,.num{font-family:"Barlow Condensed",Barlow,Arial,sans-serif;font-weight:600;line-height:1.1;margin:0}
 h1{font-size:30px}h2{font-size:22px}h3{font-size:18px}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -71,7 +71,7 @@ main{padding:22px clamp(14px,2.6vw,34px) 60px;max-width:1500px;width:100%}
   <div class="foot"><span>Sesión: <b id="userMail"></b></span><span id="rolTxt"></span><button class="btn sm" id="outBtn" style="background:var(--side2);border-color:#3a424b;color:#fff">Cerrar sesión</button></div>
 </aside>
 <div>
-<div class="top"><button class="btn sm" id="menuBtn" aria-label="Abrir menú">☰</button><div class="who"><span id="topName"></span><span class="tag t-n" id="topRol"></span></div><span class="sp"></span><span class="dot" id="sync"><span>En línea</span></span><button class="btn sm" id="refBtn" title="Traer los últimos cambios de la nube">Actualizar</button></div>
+<div class="top"><button class="btn sm" id="menuBtn" aria-label="Abrir menú">☰</button><div class="who"><span id="topName"></span><span class="tag t-n" id="topRol"></span></div><span class="sp"></span><button class="btn sm" id="temaBtn" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro / oscuro"></button><span class="dot" id="sync"><span>En línea</span></span><button class="btn sm" id="refBtn" title="Traer los últimos cambios de la nube">Actualizar</button></div>
 <style>
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:9px 15px;min-height:42px;font-weight:600;cursor:pointer;white-space:nowrap;text-decoration:none;color:inherit}
 .btn:hover{border-color:var(--mut)}
@@ -89,13 +89,13 @@ main{padding:22px clamp(14px,2.6vw,34px) 60px;max-width:1500px;width:100%}
 a.kpi{text-decoration:none;color:inherit}a.kpi:hover{border-color:var(--acc2)}
 .bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--acc)}
 table{width:100%;border-collapse:collapse}
-th{font-size:12.5px;color:var(--mut);font-weight:600;text-align:left;padding:8px 10px;border-bottom:2px solid var(--line);white-space:nowrap}
+th{font-size:13.5px;color:var(--mut);font-weight:600;text-align:left;padding:8px 10px;border-bottom:2px solid var(--line);white-space:nowrap}
 td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
 td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 tr.click{cursor:pointer}tr.click:hover td{background:var(--panel2)}
 .tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap}
 .t-ok{background:var(--okb);color:var(--ok)}.t-warn{background:var(--warnb);color:var(--warn)}.t-bad{background:var(--badb);color:var(--bad)}.t-n{background:var(--panel2);color:var(--mut)}
-.code{font:600 13px/1.2 "Barlow Condensed",Arial;background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:2px 6px;white-space:nowrap}
+.code{font:600 15.5px/1.2 "Barlow Condensed",Arial;letter-spacing:.02em;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:3px 8px;white-space:nowrap}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.row>label{flex:1 1 160px}
 label{display:block;font-size:13px;font-weight:600;color:var(--mut)}
 label>input,label>select,label>textarea{margin-top:4px;color:var(--ink);font-weight:400}
@@ -128,7 +128,7 @@ details.dd>.in{padding:0 16px 16px}
 .chips2 button:hover{background:var(--badb);color:var(--bad)}
 .note{background:var(--warnb);color:var(--warn);border-radius:10px;padding:10px 14px;font-weight:500;margin:0 0 14px}
 .rol-vendedor .own{display:none!important}
-@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut);font-size:12.5px}.stack td:empty{display:none}.kpi .num{font-size:25px}}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut);font-size:12.5px}.stack td:empty{display:none}.kpi .num{font-size:23px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kpi{padding:12px}}
 </style>
 <main id="main"></main>
 </div>
@@ -144,9 +144,9 @@ details.dd>.in{padding:0 16px 16px}
 .bins{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:10px;margin-top:10px}
 .bin{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:0;cursor:pointer;text-align:left;display:flex;flex-direction:column;overflow:hidden;min-height:118px}
 .bin:hover{border-color:var(--acc2);box-shadow:0 2px 0 var(--acc)}
-.bin .lab{background:var(--side);color:#fff;padding:5px 9px;display:flex;justify-content:space-between;align-items:center;font:600 13px "Barlow Condensed",Arial}
+.bin .lab{background:var(--side);color:#fff;padding:5px 9px;display:flex;justify-content:space-between;align-items:center;font:600 15.5px "Barlow Condensed",Arial}
 .bin .lab em{font-style:normal;background:var(--acc);color:#1a1a1a;border-radius:4px;padding:0 6px}.bin .lab em.z{background:#e5534b;color:#fff}
-.bin .d{padding:8px 9px 2px;font-size:13.5px;line-height:1.25;flex:1}.bin .p{padding:0 9px 8px;font:700 21px "Barlow Condensed",Arial}
+.bin .d{padding:8px 9px 2px;font-size:14.5px;line-height:1.25;flex:1}.bin .p{padding:0 9px 8px;font:700 21px "Barlow Condensed",Arial}
 .cart{position:sticky;top:76px;display:flex;flex-direction:column;max-height:calc(100vh - 92px)}
 .cart .lines{overflow-y:auto;flex:1;margin:8px -6px;padding:0 6px;min-height:80px}
 .ln{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:9px 0;border-bottom:1px dashed var(--line)}
@@ -181,6 +181,8 @@ details.dd>.in{padding:0 16px 16px}
 <div id="ovs"></div><div id="toasts" aria-live="polite"></div>
 <div id="busy" hidden><div><i></i><span id="busyT">Guardando…</span></div></div>
 
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const h=c.closest('table').querySelector('thead tr');c.dataset.l=h?.cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('tp_tema')||'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <script>
@@ -351,7 +353,9 @@ function route(){if(!S)return;clearObs();let k=(location.hash||'#inicio').slice(
 function go(k){if(location.hash==='#'+k)route();else location.hash=k}
 $('#menuBtn').onclick=e=>{e.stopPropagation();$('#side').classList.add('open')};
 document.addEventListener('click',e=>{const s=$('#side');if(s.classList.contains('open')&&!s.contains(e.target))s.classList.remove('open')});
-$('#refBtn').onclick=()=>refrescar();$('#outBtn').onclick=()=>ask('¿Cerrar la sesión en este equipo?','Cerrar sesión',salir);
+$('#refBtn').onclick=()=>refrescar();
+const pintaTema=()=>{const d=document.documentElement.dataset.theme==='dark';$('#temaBtn').innerHTML=d?'☀ Claro':'☾ Oscuro'};pintaTema();
+$('#temaBtn').onclick=()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('tp_tema',n)}catch(e){}pintaTema();route()};$('#outBtn').onclick=()=>ask('¿Cerrar la sesión en este equipo?','Cerrar sesión',salir);
 window.addEventListener('hashchange',route);
 
 /* ===== INICIO ===== */
@@ -630,17 +634,31 @@ VIEWS.gastos=()=>{const t=today();if(!GM)GM=t.slice(0,7);const[m1,m2]=rangoMes(G
 /* ===== CAJA ===== */
 function cajaDia(f){const V=S.ventas.filter(v=>!v.anulada&&v.fecha===f);return{ef:V.filter(v=>v.pago==='Efectivo').reduce((a,v)=>a+v.total,0),otros:V.filter(v=>v.pago!=='Efectivo').reduce((a,v)=>a+v.total,0),
   g:S.gastos.filter(x=>x.fecha===f&&x.pago==='Caja del negocio').reduce((a,x)=>a+x.valor,0),c:S.compras.filter(x=>x.fecha===f&&x.pago==='Caja del negocio').reduce((a,x)=>a+x.total,0),n:V.length}}
-VIEWS.caja=()=>{const t=today(),cj=S.cajas.find(c=>c.fecha===t),d=cajaDia(t),hist=S.cajas.filter(c=>!c.abierta).reverse().slice(0,60),esp=cj?cj.base+d.ef-d.g-d.c:0;
-  $('#main').innerHTML=`<div class="head"><div><h1>Caja del día</h1><p>Abra la caja con la base y al cerrar cuente el efectivo para ver si cuadra.</p></div></div>
-  <div class="two"><div class="card">${!cj?`<h2>Abrir caja de hoy</h2><p class="muted">${fd(t)}</p><div class="row"><label>Base en efectivo<input id="cb" type="number" min="0" step="any" value="${S.cfg.base}" autofocus></label><button class="btn pri" id="ca">Abrir caja</button></div>`:
-  `<div class="ch"><h2>Caja de hoy · ${fd(t)}</h2>${cj.abierta?'<span class="tag t-ok">Abierta desde '+esc(cj.horaA)+'</span>':'<span class="tag t-n">Cerrada a las '+esc(cj.horaC)+'</span>'}</div>
-  <table><tbody><tr><td>Base de apertura</td><td class="r">${money(cj.base)}</td></tr><tr><td>(+) Ventas en efectivo</td><td class="r pos">${money(d.ef)}</td></tr><tr><td>(−) Gastos pagados con la caja</td><td class="r neg">${money(d.g)}</td></tr><tr><td>(−) Compras pagadas con la caja</td><td class="r neg">${money(d.c)}</td></tr>
-  <tr><td><b>Efectivo que debe haber</b></td><td class="r"><b class="num" style="font-size:26px">${money(esp)}</b></td></tr><tr><td class="muted">Ventas por otros medios</td><td class="r muted">${money(d.otros)}</td></tr><tr><td class="muted">Número de ventas</td><td class="r muted">${d.n}</td></tr>
-  ${!cj.abierta?`<tr><td>Efectivo contado</td><td class="r">${money(cj.conteo)}</td></tr><tr><td><b>Diferencia</b></td><td class="r"><b class="${cj.dif<0?'neg':cj.dif>0?'pos':''}">${money(cj.dif)}</b></td></tr>`:''}</tbody></table>
-  ${cj.abierta?`<div class="row" style="margin-top:14px"><label>Efectivo contado al cerrar<input id="cc" type="number" min="0" step="any"></label><label style="flex:2 1 200px">Observación<input id="co" placeholder="Opcional"></label><button class="btn pri" id="ccl">Cerrar caja</button></div><p id="cdif" class="muted"></p>`:'<button class="btn own" id="creab" style="margin-top:12px">Reabrir caja</button>'}`}</div>
-  <div class="card"><h3>Cierres anteriores</h3>${hist.length?`<div class="scroll"><table class="stack"><thead><tr><th>Fecha</th><th class="r">Debía haber</th><th class="r">Contado</th><th class="r">Diferencia</th></tr></thead><tbody>${hist.map(c=>`<tr><td>${fd(c.fecha)}</td><td class="r">${money(c.esperado)}</td><td class="r">${money(c.conteo)}</td><td class="r ${c.dif<0?'neg':c.dif>0?'pos':''}"><b>${money(c.dif)}</b></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">Aún no hay cierres de caja.</p>'}</div></div>`;
+VIEWS.caja=()=>{const t=today(),cj=S.cajas.find(c=>c.fecha===t),d=cajaDia(t),hist=S.cajas.filter(c=>c.fecha!==t||!c.abierta).filter(c=>!c.abierta).reverse().slice(0,60);const sal=d.g+d.c,esp=cj?cj.base+d.ef-sal:0;
+  const dd=new Date(),fecha=`${['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'][dd.getDay()]} ${dd.getDate()} de ${MESES[dd.getMonth()]}`;
+  const V=S.ventas.filter(v=>v.fecha===t&&!v.anulada),movs=[...V.map(v=>({h:v.hora,t:`Venta #${v.num}`,s:v.pago,v:v.total,ef:v.pago==='Efectivo'})),
+    ...S.gastos.filter(g=>g.fecha===t&&g.pago==='Caja del negocio').map(g=>({h:'',t:g.concepto,s:'Gasto'+(g.detalle?' · '+g.detalle:''),v:-g.valor,ef:true})),
+    ...S.compras.filter(c=>c.fecha===t&&c.pago==='Caja del negocio').map(c=>({h:'',t:'Compra C-'+c.num,s:c.prov,v:-c.total,ef:true}))].sort((a,b)=>String(b.h).localeCompare(String(a.h)));
+  const otros={};V.filter(v=>v.pago!=='Efectivo').forEach(v=>otros[v.pago]=(otros[v.pago]||0)+v.total);
+  const histHTML=`<div class="card" style="margin-top:14px"><h3>Cierres anteriores</h3>${hist.length?`<div class="scroll"><table class="stack"><thead><tr><th>Fecha</th><th class="r">Base</th><th class="r">Debía haber</th><th class="r">Contado</th><th class="r">Diferencia</th><th>Observación</th></tr></thead><tbody>${hist.map(c=>`<tr><td>${fd(c.fecha)}</td><td class="r">${money(c.base)}</td><td class="r">${money(c.esperado)}</td><td class="r">${money(c.conteo)}</td><td class="r"><span class="tag ${c.dif<0?'t-bad':c.dif>0?'t-warn':'t-ok'}">${c.dif===0?'Cuadró':money(c.dif)}</span></td><td>${esc(c.obs)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">Aún no hay cierres de caja.</p>'}</div>`;
+  if(!cj){$('#main').innerHTML=`<div class="head"><div><h1>Caja</h1><p>${fecha}</p></div></div>
+    <div class="card" style="max-width:560px;margin:0 auto;text-align:center;padding:30px 24px"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--acc2)" stroke-width="1.6" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M7 9V5h10v4M3 14h18"/></svg>
+    <h2 style="margin-top:8px">La caja de hoy está sin abrir</h2><p class="muted">Cuente el efectivo con que arranca el día y ábrala. Las ventas se pueden registrar igual, pero sin abrir la caja no hay cuadre.</p>
+    <label style="text-align:left;max-width:300px;margin:14px auto 0">Base en efectivo<input id="cb" type="number" min="0" step="any" value="${S.cfg.base}" style="font-size:22px;text-align:right" autofocus></label>
+    <button class="btn pri" id="ca" style="margin-top:14px;min-height:50px;min-width:220px">Abrir caja</button></div>${histHTML}`}
+  else{const tile=(l,v,cls,sub)=>`<div class="kpi ${cls||''}"><span>${l}</span><div class="num">${v}</div>${sub?`<small>${sub}</small>`:''}</div>`;
+    $('#main').innerHTML=`<div class="head"><div><h1>Caja de hoy</h1><p>${fecha}</p></div>${cj.abierta?`<span class="tag t-ok" style="font-size:14px;padding:5px 12px">Abierta desde las ${esc(cj.horaA)}</span>`:`<span class="tag t-n" style="font-size:14px;padding:5px 12px">Cerrada a las ${esc(cj.horaC)}</span>`}</div>
+    <div class="kpis">${tile('Base de apertura',money(cj.base))}${tile('(+) Ventas en efectivo',`<b class="pos" style="font-weight:600">${money(d.ef)}</b>`,'',`${V.filter(v=>v.pago==='Efectivo').length} ventas`)}${tile('(−) Salidas de la caja',`<b class="neg" style="font-weight:600">${money(sal)}</b>`,'',`Gastos ${money(d.g)} · compras ${money(d.c)}`)}${tile('Efectivo que debe haber',money(esp),'hi')}</div>
+    <div class="two"><div class="card">${cj.abierta?`<h3>Cerrar la caja</h3><p class="muted" style="margin-top:0">Cuente los billetes y monedas que hay en la caja y escriba el total.</p>
+      <label>Efectivo contado<input id="cc" type="number" min="0" step="any" style="font-size:24px;text-align:right;min-height:56px"></label>
+      <div id="cdif" style="margin:12px 0;padding:14px;border-radius:12px;background:var(--panel2);text-align:center"><span class="muted">Escriba el conteo para ver si cuadra</span></div>
+      <label>Observación<input id="co" placeholder="Opcional: por qué sobra o falta"></label><button class="btn pri" id="ccl" style="width:100%;margin-top:12px;min-height:50px">Cerrar caja</button>`
+      :`<h3>Resultado del cierre</h3><div style="text-align:center;padding:16px;border-radius:12px;margin:8px 0;background:${cj.dif<0?'var(--badb)':cj.dif>0?'var(--warnb)':'var(--okb)'}"><div class="num" style="font-size:38px;color:${cj.dif<0?'var(--bad)':cj.dif>0?'var(--warn)':'var(--ok)'}">${cj.dif===0?'Cuadró':money(cj.dif)}</div><span>${cj.dif<0?'Faltó plata':cj.dif>0?'Sobró plata':'El efectivo coincide'}</span></div>
+      <table><tbody><tr><td>Debía haber</td><td class="r">${money(cj.esperado)}</td></tr><tr><td>Se contó</td><td class="r"><b>${money(cj.conteo)}</b></td></tr>${cj.obs?`<tr><td>Observación</td><td>${esc(cj.obs)}</td></tr>`:''}</tbody></table><button class="btn own" id="creab" style="margin-top:12px">Reabrir caja</button>`}
+      ${Object.keys(otros).length?`<h3 style="margin-top:18px">Ventas por otros medios</h3><p class="muted" style="margin:2px 0 6px">No entran a la caja; revíselas en el banco o en el celular.</p>${hbars(otros)}`:''}</div>
+    <div class="card"><div class="ch"><h3>Movimientos de hoy</h3><span class="muted">${movs.length}</span></div>${movs.length?`<div class="scroll" style="max-height:460px;overflow-y:auto"><table><tbody>${movs.map(m=>`<tr><td class="muted" style="width:56px">${esc(m.h)}</td><td><b>${esc(m.t)}</b><br><small class="muted">${esc(m.s)}</small></td><td class="r"><b class="${m.v<0?'neg':m.ef?'pos':'muted'}">${m.v<0?'−':'+'}${money(Math.abs(m.v))}</b></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">Todavía no hay movimientos hoy.</p>'}</div></div>${histHTML}`}
   const a=$('#ca');if(a)a.onclick=()=>quiet(busy('Abriendo caja…',async()=>{const k={id:uuid(),fecha:t,base:num($('#cb').value),abierta:true,horaA:nowT()};await db(sb.from('cajas').insert({id:k.id,negocio_id:NEG,fecha:t,base:k.base,abierta:true,hora_apertura:k.horaA}));S.cajas.push(k);toast('Caja abierta');route()}));
-  const cc=$('#cc');if(cc){cc.oninput=()=>{const df=num(cc.value)-esp;$('#cdif').innerHTML=cc.value===''?'':`Diferencia: <b class="${df<0?'neg':df>0?'pos':''}">${money(df)}</b> ${df<0?'(falta plata)':df>0?'(sobra plata)':'(cuadra)'}`};
+  const cc=$('#cc');if(cc){cc.oninput=()=>{const df=num(cc.value)-esp;$('#cdif').innerHTML=cc.value===''?'<span class="muted">Escriba el conteo para ver si cuadra</span>':`<div class="num" style="font-size:32px;color:${df<0?'var(--bad)':df>0?'var(--warn)':'var(--ok)'}">${df===0?'Cuadra':money(df)}</div><span>${df<0?'Falta plata':df>0?'Sobra plata':'El efectivo coincide'}</span>`};
     $('#ccl').onclick=()=>{if(cc.value===''){toast('Escriba el efectivo contado.',1);return}const x={abierta:false,conteo:num(cc.value),esperado:esp,dif:num(cc.value)-esp,obs:$('#co').value,horaC:nowT()};
       quiet(busy('Cerrando caja…',async()=>{await db(sb.from('cajas').update({abierta:false,contado:x.conteo,esperado:x.esperado,diferencia:x.dif,observacion:x.obs||null,hora_cierre:x.horaC}).eq('id',cj.id));Object.assign(cj,x);toast('Caja cerrada');route()}))}}
   const r=$('#creab');if(r)r.onclick=()=>quiet(busy('Reabriendo…',async()=>{await db(sb.from('cajas').update({abierta:true}).eq('id',cj.id));cj.abierta=true;route()}))};
