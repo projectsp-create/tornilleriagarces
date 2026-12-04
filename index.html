@@ -394,10 +394,7 @@ async function entrar(){gate('<p class="muted">Cargando su negocio…</p>');
 async function elegirNegocio(){const ids=MIS.map(m=>m.negocio_id);const N=await db(sb.from('negocios').select('id,nombre').in('id',ids));
   gate(`<h2>Elija el negocio</h2><div class="grid" style="margin-top:12px">${MIS.map(m=>`<button class="btn" data-n="${m.negocio_id}" style="justify-content:space-between">${esc(N.find(n=>n.id===m.negocio_id)?.nombre||'Negocio')}<span class="tag t-n">${RN[m.rol]||esc(m.rol)}</span></button>`).join('')}</div>`);
   $$('[data-n]').forEach(b=>b.onclick=()=>abrirNegocio(MIS.find(m=>m.negocio_id===b.dataset.n)))}
-function showCrear(){gate(`<form id="cf"><h2>Crear su negocio</h2><p class="muted" style="margin:0">Su usuario todavía no tiene un negocio. Escriba el nombre y queda como dueño.</p><label>Nombre del negocio<input id="cn" required autofocus placeholder="Ej: Tornillería Garcés"></label><p class="gerr" id="cerr"></p><button class="btn pri" style="min-height:50px">Crear negocio</button><button type="button" class="btn ghost" id="so">Cerrar sesión</button></form>`);
-  $('#so').onclick=salir;$('#cf').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('.pri');b.disabled=true;
-    const{error}=await sb.rpc('crear_negocio',{p_nombre:$('#cn').value.trim(),p_config:DEFCFG});if(error){b.disabled=false;$('#cerr').textContent=traducir(error.message);return}
-    try{localStorage.removeItem('tp_neg')}catch(e){}entrar()}}
+function showCrear(){gate(`<h2>Sin negocio asignado</h2><p class="muted" style="margin:0">Este usuario no tiene acceso a ningún negocio. Pídale al dueño que lo agregue en Configuración → Usuarios.</p><button class="btn" id="so" style="margin-top:14px">Cerrar sesión</button>`);$('#so').onclick=salir}
 async function abrirNegocio(m){NEG=m.negocio_id;ROL=m.rol;try{localStorage.setItem('tp_neg',NEG)}catch(e){}
   gate('<p class="muted">Trayendo productos y movimientos…</p>');await loadAll();
   $('#gate').hidden=true;$('#app').hidden=false;document.body.classList.toggle('rol-vendedor',ROL==='vendedor');
@@ -436,7 +433,7 @@ VIEWS.inicio=()=>{const dz=deudas(),ct=cartera(),t=today(),[m1,m2]=rangoMes(t),h
   const vacio=!S.productos.length;
   $('#main').innerHTML=`<div class="head"><div><h1>${esc(S.cfg.negocio)}</h1><p>${['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'][d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]} de ${d.getFullYear()}</p></div>
    <div class="row"><a class="btn pri" href="#vender">Nueva venta</a><button class="btn" id="qCompra">Registrar compra</button><button class="btn" id="qGasto">Registrar gasto</button></div></div>
-   ${vacio?`<div class="card" style="margin-bottom:14px"><h3>Cargue sus productos para empezar</h3><p class="muted">Este negocio todavía no tiene productos en la nube. Elija cómo cargarlos:</p><div class="row"><button class="btn pri" id="vMig">Subir datos de la versión 1</button><button class="btn" id="vImp">Importar Excel de inventario</button><button class="btn" id="vNew">Crear producto a mano</button></div></div>`:''}
+   ${vacio?`<div class="card" style="margin-bottom:14px"><h3>Cargue sus productos para empezar</h3><p class="muted">Este negocio todavía no tiene productos en la nube. Elija cómo cargarlos:</p><div class="row"><button class="btn pri" id="vImp">Importar Excel de inventario</button><button class="btn" id="vNew">Crear producto a mano</button></div></div>`:''}
    <div class="kpis"><div class="kpi hi"><span>Ventas de hoy</span><div class="num">${money(h.ventas)}</div><small>${h.n} ${h.n===1?'venta':'ventas'} · ganancia ${money(h.bruta)}</small></div>
     <div class="kpi"><span>Esta semana</span><div class="num">${money(w.ventas)}</div><small>Ganancia bruta ${money(w.bruta)}</small></div>
     <div class="kpi"><span>${MESES[d.getMonth()][0].toUpperCase()+MESES[d.getMonth()].slice(1)}</span><div class="num">${money(m.ventas)}</div><div class="bar"><i style="width:${Math.min(100,metaP*100).toFixed(1)}%"></i></div><small>${pct(metaP)} de la meta de ${money(S.cfg.meta)}</small></div>
@@ -452,7 +449,7 @@ VIEWS.inicio=()=>{const dz=deudas(),ct=cartera(),t=today(),[m1,m2]=rangoMes(t),h
    <div class="card" style="margin-top:14px"><h3>Últimas ventas</h3>${ult.length?`<div class="scroll"><table class="stack"><thead><tr><th>N°</th><th>Fecha</th><th>Productos</th><th>Pago</th><th class="r">Total</th></tr></thead><tbody>${ult.map(v=>`<tr class="click" data-v="${v.id}"><td>#${v.num}</td><td>${fd(v.fecha)} ${esc(v.hora)}</td><td>${v.items.length}</td><td>${esc(v.pago)}</td><td class="r"><b>${money(v.total)}</b></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">Aún no hay ventas registradas.</p>'}</div>`;
   const data=[];for(let i=13;i>=0;i--){const k=addDays(t,-i);data.push({l:k.slice(8)+'/'+k.slice(5,7),v:S.ventas.filter(v=>!v.anulada&&v.fecha===k).reduce((a,v)=>a+v.total,0),hl:i===0})}barChart($('#ch14'),data);
   $('#qCompra').onclick=()=>compraModal();$('#qGasto').onclick=()=>gastoModal();const vb=$('#verBajos');if(vb)vb.onclick=()=>{PF.est='bajo'};
-  if(vacio){$('#vMig').onclick=()=>{AJ.tab='datos';go('ajustes')};$('#vImp').onclick=()=>importModal('inicial');$('#vNew').onclick=()=>prodModal()}
+  if(vacio){$('#vImp').onclick=()=>importModal('inicial');$('#vNew').onclick=()=>prodModal()}
   $$('[data-v]').forEach(r=>r.onclick=()=>ticketModal(S.ventas.find(v=>v.id===r.dataset.v)))};
 
 /* ===== VENDER ===== */
@@ -1053,11 +1050,7 @@ async function ajUsuarios(){const b=$('#ajb');b.innerHTML='<div class="card"><p 
 function localV1(){try{const t=localStorage.getItem('tornillo_pos_v1');return t?JSON.parse(t):null}catch(e){return null}}
 function ajDatos(){const v1=localV1(),vacio=!S.productos.length;
   $('#ajb').innerHTML=`<details class="dd" open><summary>Respaldo<small>copia de todo en un archivo</small></summary><div class="in"><p class="muted" style="margin-top:0">La información ya está en la nube. Aun así, un respaldo mensual en el correo no sobra.</p><div class="row"><button class="btn" id="bk">Descargar respaldo</button><button class="btn" id="bkc">Copiar respaldo</button></div></div></details>
-  <details class="dd"${vacio?' open':''}><summary>Subir datos de la versión 1<small>${vacio?'disponible':'solo con el negocio vacío'}</small></summary><div class="in">
-  ${vacio?`<p class="muted" style="margin-top:0">Pasa a la nube los productos, ventas, compras, gastos y cajas registrados en la versión 1 (la que guardaba en el navegador). Los datos de ejemplo no se suben.</p>
-  ${v1?`<p>En este equipo hay datos de la versión 1: <b>${v1.productos?.length||0}</b> productos y <b>${(v1.ventas||[]).filter(v=>!v.demo).length}</b> ventas.</p><button class="btn pri" id="mg1">Subir los datos de este equipo</button>`:'<p class="note">En este navegador no hay datos de la versión 1. Ábrala en el equipo donde se usó y descargue un respaldo, o abra este programa en ese mismo equipo.</p>'}
-  <label class="btn" style="margin-top:10px;color:var(--ink)">Subir desde un archivo de respaldo (.json)<input type="file" id="mgf" accept=".json,.txt" hidden></label>`:'<p class="muted" style="margin:0">Este negocio ya tiene productos en la nube, así que la migración ya no aplica.</p>'}</div></details>
-  <details class="dd"><summary>Mis negocios<small>${MIS.length} ${MIS.length===1?'negocio':'negocios'}</small></summary><div class="in"><p class="muted" style="margin-top:0">Para venderle el programa a otra tienda: cree su negocio aquí (usted queda como dueño) y luego, en Usuarios, cree a la persona de la tienda como Administrador.</p><div class="row">${MIS.length>1?'<button class="btn" id="chg">Cambiar de negocio</button>':''}${ROL==='dueno'?'<input id="nneg" placeholder="Nombre del negocio nuevo" style="flex:1 1 220px;width:auto"><button class="btn pri" id="cneg">Crear negocio</button>':''}</div></div></details>`;
+  `;
   $('#bk').onclick=()=>download(`respaldo_${norm(S.cfg.negocio).replace(/[^a-z0-9]+/g,'_')}_${today()}.json`,JSON.stringify(S),'application/json');
   $('#bkc').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));toast('Respaldo copiado.')}catch(e){toast('No se pudo copiar en este navegador.',1)}};
   const m1=$('#mg1');if(m1)m1.onclick=()=>confirmarMig(v1);const mf=$('#mgf');if(mf)mf.onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const d=JSON.parse(rd.result);if(!Array.isArray(d.productos)||!Array.isArray(d.movs))throw new Error('El archivo no es un respaldo válido.');confirmarMig(d)}catch(err){toast(err.message,1)}};rd.readAsText(f)};
