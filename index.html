@@ -132,6 +132,13 @@ details.dd>.in{padding:0 16px 16px}
 .ev .gmk{position:absolute;top:-5px;width:4px;height:20px;background:var(--ink);border-radius:2px;transform:translateX(-50%)}
 .ev .gl{display:flex;font-size:12px;color:var(--mut)}.ev p{margin:8px 0 0}.ev .eb{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .t-hi{background:light-dark(#e6eefc,#1b2840);color:light-dark(#1d4ed8,#8fb4ff)}
+.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px 18px;align-items:start}
+.fg>label{display:flex;flex-direction:column;gap:6px;margin:0}.fg small,.fg label>small{font-weight:400;font-size:12.5px;line-height:1.35;color:var(--mut)}
+.ig{display:flex;align-items:stretch}.ig input{flex:1;min-width:0}.ig>span{display:flex;align-items:center;padding:0 12px;background:var(--panel2);border:1px solid var(--line);color:var(--mut);font-weight:600;font-size:14px;white-space:nowrap}
+.ig>span:first-child{border-radius:8px 0 0 8px;border-right:0}.ig>span:last-child{border-radius:0 8px 8px 0;border-left:0}.ig>input:not(:first-child){border-top-left-radius:0;border-bottom-left-radius:0}.ig>input:not(:last-child){border-top-right-radius:0;border-bottom-right-radius:0}
+.cfgd{margin:0 0 12px;font-size:14px}.cfgx{background:var(--panel2);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.45;align-self:stretch}
+.cfgt td{vertical-align:middle}.cfgt input{min-height:38px}
+.cfgbar{position:sticky;bottom:0;display:flex;justify-content:flex-end;align-items:center;gap:14px;padding:12px 0;background:linear-gradient(transparent,var(--bg) 30%)}
 .note{background:var(--warnb);color:var(--warn);border-radius:10px;padding:10px 14px;font-weight:500;margin:0 0 14px}
 .rol-vendedor .own{display:none!important}
 @media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut);font-size:12.5px}.stack td:empty{display:none}.kpi .num{font-size:23px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kpi{padding:12px}}
@@ -955,15 +962,37 @@ function ajNegocio(){const c=S.cfg;
   $('#ajb').innerHTML=`<div class="card" style="max-width:760px"><h3>Datos que salen en el comprobante</h3><div class="grid"><label>Nombre del negocio<input id="c_negocio" value="${esc(c.negocio)}"></label><div class="row"><label>NIT o cédula<input id="c_nit" value="${esc(c.nit)}"></label><label>Teléfono<input id="c_tel" value="${esc(c.tel)}"></label></div><label>Dirección<input id="c_dir" value="${esc(c.dir)}"></label><label>Mensaje al pie del comprobante<input id="c_pie" value="${esc(c.pie)}"></label></div>
   <div class="mf"><button class="btn pri" id="sv">Guardar</button></div></div>`;
   $('#sv').onclick=()=>{const n=$('#c_negocio').value.trim();if(!n){toast('El nombre no puede quedar vacío.',1);return}guardar('Datos del negocio guardados',async()=>{c.negocio=n;['nit','tel','dir','pie'].forEach(k=>c[k]=$('#c_'+k).value.trim())})}}
-function ajVentas(){const c=S.cfg;const f=(id,lab,v,help)=>`<label>${lab}<input id="${id}" type="number" min="0" step="any" value="${v}">${help?`<small class="muted" style="font-weight:400">${help}</small>`:''}</label>`;
-  $('#ajb').innerHTML=`<details class="dd" open><summary>Precios y ganancia<small>IVA ${c.iva}% · ganancia ${c.margen}%</small></summary><div class="in"><div class="row">${f('c_iva','% de IVA',c.iva)}${f('c_margen','% de ganancia general sobre el costo',c.margen,'Para precios sugeridos de productos nuevos.')}${f('c_ganMin','Avisar si la ganancia es menor a (%)',c.ganMin)}${f('c_mayDesc','Descuento mayorista general (%)',c.mayDesc||0,'0 = sin mayorista. Cada producto puede tener su propio precio mayorista.')}${f('c_mayCant','Mayorista desde (unidades)',c.mayCant||50)}
-  <label>Redondear precios a<select id="c_redondeo">${[[0,'Sin redondeo'],[10,'$10'],[50,'$50'],[100,'$100'],[500,'$500'],[1000,'$1.000']].map(([v,t])=>`<option value="${v}" ${+c.redondeo===v?'selected':''}>${t}</option>`).join('')}</select></label></div>
-  ${Object.keys(c.ganCat||{}).length?`<p class="muted" style="margin:12px 0 4px">Ganancia guardada por categoría:</p><div class="chips2">${Object.entries(c.ganCat).map(([k,v])=>`<span>${esc(k)} <em>${v}%</em><button data-gc="${esc(k)}" aria-label="Quitar ${esc(k)}">✕</button></span>`).join('')}</div>`:'<p class="muted" style="margin:12px 0 0">La ganancia por categoría se guarda desde Precios → Ajuste masivo.</p>'}</div></details>
-  <details class="dd" open><summary>Caja e inventario<small>base ${money(c.base)} · mínimo ${c.smin}</small></summary><div class="in"><div class="row">${f('c_base','Base de caja diaria',c.base)}${f('c_meta','Meta de ventas del mes',c.meta)}${f('c_smin','Stock mínimo general',c.smin)}${f('c_plazo','Días de plazo para el fiado',c.plazo??30,'Después de estos días la deuda sale como vencida.')}
-  <label>¿Vender sin stock?<select id="c_sinStock"><option value="1" ${c.sinStock?'selected':''}>Sí, solo avisar</option><option value="0" ${c.sinStock?'':'selected'}>No, bloquear la venta</option></select></label></div></div></details>
-  <div class="mf"><button class="btn pri" id="sv">Guardar cambios</button></div>`;
-  $$('[data-gc]').forEach(b=>b.onclick=()=>guardar('Ganancia de categoría quitada',async()=>{delete c.ganCat[b.dataset.gc]}));
-  $('#sv').onclick=()=>guardar('Parámetros guardados',async()=>{['iva','margen','ganMin','redondeo','base','meta','smin','plazo','mayDesc','mayCant'].forEach(k=>c[k]=num($('#c_'+k).value));c.sinStock=$('#c_sinStock').value==='1'})}
+function ajVentas(){const c=S.cfg;
+  const f=(id,lab,v,o={})=>`<label>${lab}<div class="ig">${o.pre?`<span>${o.pre}</span>`:''}<input id="${id}" type="number" min="0" step="any" value="${v}" inputmode="decimal">${o.suf?`<span>${o.suf}</span>`:''}</div>${o.help?`<small>${o.help}</small>`:''}</label>`;
+  const sel=(id,lab,opts,v,help)=>`<label>${lab}<select id="${id}">${opts.map(([k,t])=>`<option value="${k}" ${String(v)===String(k)?'selected':''}>${t}</option>`).join('')}</select>${help?`<small>${help}</small>`:''}</label>`;
+  const sec=(t,sub,body,desc)=>`<details class="dd" open><summary>${t}<small>${sub}</small></summary><div class="in">${desc?`<p class="muted cfgd">${desc}</p>`:''}${body}</div></details>`;
+  const cats=[...new Set([...c.cats,...Object.keys(c.ganCat||{})])],nCat=k=>S.productos.filter(p=>p.activo&&p.cat===k).length;
+  $('#ajb').innerHTML=
+  sec('Precios y ganancia',`IVA ${c.iva}% · ganancia ${c.margen}% · mínimo ${c.ganMin}%`,`<div class="fg">
+    ${f('c_iva','IVA',c.iva,{suf:'%',help:'Se suma al costo cuando la factura no lo trae.'})}
+    ${f('c_margen','Ganancia general',c.margen,{suf:'%',help:'Sobre el costo con IVA. Base del precio sugerido.'})}
+    ${f('c_ganMin','Ganancia mínima',c.ganMin,{suf:'%',help:'Por debajo, el producto sale en "Ganancia baja".'})}
+    ${sel('c_redondeo','Redondear precios a',[[0,'Sin redondeo'],[10,'$10'],[50,'$50'],[100,'$100'],[500,'$500'],[1000,'$1.000']],+c.redondeo,'Siempre hacia arriba.')}</div>`)+
+  sec('Ganancia por categoría',`${Object.keys(c.ganCat||{}).length} con porcentaje propio`,`<div class="scroll"><table class="cfgt"><thead><tr><th>Categoría</th><th class="r">Productos</th><th>Ganancia</th><th>Precio sugerido de un costo de $1.000</th></tr></thead><tbody>
+    ${cats.map(k=>{const v=c.ganCat?.[k];return`<tr><td><b>${esc(k)}</b></td><td class="r">${nCat(k)}</td><td><div class="ig" style="max-width:150px"><input data-gk="${esc(k)}" type="number" min="0" step="any" value="${v??''}" placeholder="${c.margen}" inputmode="decimal"><span>%</span></div></td><td class="muted" data-gx="${esc(k)}"></td></tr>`}).join('')}</tbody></table></div>`,
+    'Deje vacío para usar la ganancia general. El porcentaje de cada categoría manda en el precio sugerido y en la calificación del margen.')+
+  sec('Precio mayorista',c.mayDesc>0?`${c.mayDesc}% menos desde ${c.mayCant} und`:'Apagado',`<div class="fg">
+    ${f('c_mayDesc','Descuento general',c.mayDesc||0,{suf:'%',help:'0 = sin mayorista general.'})}
+    ${f('c_mayCant','Desde',c.mayCant||50,{suf:'und',help:'Cantidad mínima en una misma venta.'})}
+    <div class="cfgx" id="mayx"></div></div>`,'Aplica a los productos sin precio mayorista propio. Ese precio propio se pone en Editar producto.')+
+  sec('Caja, fiado e inventario',`base ${money(c.base)} · meta ${money(c.meta)}`,`<div class="fg">
+    ${f('c_base','Base de caja diaria',c.base,{pre:'$',help:'Efectivo con que abre la caja.'})}
+    ${f('c_meta','Meta de ventas del mes',c.meta,{pre:'$',help:'Se ve en Inicio y en Reportes.'})}
+    ${f('c_plazo','Plazo del fiado',c.plazo??30,{suf:'días',help:'Después, la deuda sale vencida.'})}
+    ${f('c_smin','Stock mínimo general',c.smin,{suf:'und',help:'Al llegar aquí, sale en "Pedir".'})}
+    ${sel('c_sinStock','Vender sin stock',[[1,'Sí, solo avisar'],[0,'No, bloquear la venta']],c.sinStock?1:0,'Si se acaba en el sistema y no en el estante.')}</div>`)+
+  `<div class="cfgbar"><span class="muted" id="cfgdirty"></span><button class="btn pri" id="sv">Guardar cambios</button></div>`;
+  const red=()=>+$('#c_redondeo').value,gen=()=>num($('#c_margen').value);
+  const upd=()=>{$$('[data-gk]').forEach(i=>{i.placeholder=gen();const g=i.value===''?gen():num(i.value);$(`[data-gx="${CSS.escape(i.dataset.gk)}"]`).textContent=`${money(redondear(1000*(1+g/100),red()))}${i.value===''?' (general)':''}`});
+    const d=num($('#c_mayDesc').value),q=num($('#c_mayCant').value);$('#mayx').innerHTML=d>0?`<b>Ejemplo</b><br>Un producto de $1.000 se cobra a <b>${money(Math.round(1000*(1-d/100)/10)*10)}</b> c/u cuando lleven ${nf(q)} unidades o más.`:'<b>Mayorista general apagado</b><br>Solo usan precio mayorista los productos que lo tengan puesto.'};
+  $('#ajb').addEventListener('input',()=>{upd();$('#cfgdirty').textContent='Hay cambios sin guardar'});$('#ajb').addEventListener('change',upd);upd();
+  $('#sv').onclick=()=>guardar('Configuración guardada',async()=>{['iva','margen','ganMin','redondeo','base','meta','smin','plazo','mayDesc','mayCant'].forEach(k=>c[k]=num($('#c_'+k).value));c.sinStock=$('#c_sinStock').value==='1';
+    const gc={};$$('[data-gk]').forEach(i=>{if(i.value!=='')gc[i.dataset.gk]=num(i.value)});c.ganCat=gc})}
 function ajProv(){const c=S.cfg;const usa=n=>S.productos.filter(p=>p.prov===n).length;
   $('#ajb').innerHTML=`<div class="card"><div class="ch"><h3>Proveedores <span class="muted" style="font-weight:500">(${c.provs.length})</span></h3><button class="btn pri" id="pnew">Nuevo proveedor</button></div>
   ${c.provs.length?`<div class="scroll"><table class="stack"><thead><tr><th>Nombre</th><th>NIT</th><th>Teléfono</th><th>Contacto</th><th>Ciudad</th><th class="r">Productos</th><th></th></tr></thead><tbody>${c.provs.map((p,i)=>`<tr class="click" data-pv="${i}"><td><b>${esc(p.n)}</b>${p.notas?`<br><small class="muted">${esc(p.notas)}</small>`:''}</td><td>${esc(p.nit)}</td><td>${esc(p.tel)}</td><td>${esc(p.contacto)}</td><td>${esc(p.ciudad)}</td><td class="r">${usa(p.n)}</td><td><button class="btn sm">Editar</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">No hay proveedores.</p>'}</div>`;
