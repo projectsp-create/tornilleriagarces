@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tornillería POS</title>
+<title>Tornillería Garcés</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" id="appleIcon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1c2126">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Tornillería">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap">
 <style>
@@ -32,6 +40,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible,summary:focus-visib
 .gcard .brand2{display:flex;gap:12px;align-items:center;margin-bottom:18px}
 .gcard .brand2 b{font:700 24px/1 "Barlow Condensed",Arial;display:block}
 .gcard form{display:grid;gap:12px}
+.glogo{display:block;width:100%;height:auto;border-radius:12px;margin-bottom:16px}
 .gerr{color:var(--bad);font-weight:600;min-height:1.2em;margin:0}
 </style>
 <div class="gate" id="gate"><div class="gcard" id="gbox"><p class="muted">Cargando…</p></div></div>
@@ -41,7 +50,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible,summary:focus-visib
 .app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
 .side{background:var(--side);color:#dfe3e7;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:14px 12px;overflow-y:auto}
 .brand{display:flex;gap:10px;align-items:center;padding:4px 8px 14px}
-.brand svg{flex:none}.brand b{font:700 20px/1.05 "Barlow Condensed",Arial;color:#fff;display:block}.brand small{color:#9aa4ae;font-size:12px}
+.brand img{flex:none;border-radius:10px;object-fit:cover}.brand.full{display:block;padding:2px 2px 12px}.brand.full img{width:100%;height:auto;border-radius:10px;display:block}.brand b{font:700 20px/1.05 "Barlow Condensed",Arial;color:#fff;display:block}.brand small{color:#9aa4ae;font-size:12px}
 .grp{font-size:11.5px;font-weight:700;color:#7f8a95;padding:14px 12px 4px;letter-spacing:.02em}
 .nav a{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:9px;color:#c9cfd5;text-decoration:none;font-weight:500;min-height:42px}
 .nav a:hover{background:var(--side2);color:#fff}
@@ -57,21 +66,22 @@ input:focus,select:focus,textarea:focus,button:focus-visible,summary:focus-visib
 .dot{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--mut);white-space:nowrap}
 .dot::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ok)}
 .dot.off::before{background:var(--bad)}
-#menuBtn{display:none}
+#menuBtn{display:none}.tlogo{display:none;border-radius:8px;object-fit:cover;flex:none}
+.top .who{min-width:0}#topName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 main{padding:22px clamp(14px,2.6vw,34px) 60px;max-width:1500px;width:100%}
 .head{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
 .head p{margin:4px 0 0;color:var(--mut)}
-@media(max-width:600px){#topRol{display:none}}
-@media(max-width:900px){.app{grid-template-columns:1fr}.side{position:fixed;inset:0 auto 0 0;width:264px;z-index:50;transform:translateX(-105%);transition:transform .2s}.side.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.45)}#menuBtn{display:inline-flex}.top .dot span{display:none}}
+@media(max-width:600px){#topRol{display:none}.top{gap:6px;padding:8px 10px}.top .bt{display:none}.top .btn.sm{padding:5px 9px;min-width:38px}#topName{font-size:15px}.tlogo{width:30px;height:30px}
+ main{padding:16px 12px 70px}h1{font-size:25px}.head{margin-bottom:12px}}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{position:fixed;inset:0 auto 0 0;width:264px;z-index:50;transform:translateX(-105%);transition:transform .2s}.side.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.45)}#menuBtn{display:inline-flex}.tlogo{display:block}.top .dot span{display:none}}
 </style>
 <aside class="side" id="side">
-  <div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,3 35,11.5 35,28.5 20,37 5,28.5 5,11.5" fill="#ffc21a"/><polygon points="20,3 35,11.5 35,28.5 20,37" fill="#e0a800"/><circle cx="20" cy="20" r="7.5" fill="#1c2126"/><circle cx="20" cy="20" r="4" fill="#3a434c"/></svg>
-  <div><b id="brandName">Tornillería</b><small>Inventario y contabilidad</small></div></div>
+  <div class="brand" id="brandBox"><img id="brandIco" src="img/logo-tornillo.png" alt="" width="42" height="42"><div><b id="brandName">Tornillería</b><small>Inventario y contabilidad</small></div></div>
   <nav class="nav" id="nav"></nav>
   <div class="foot"><span>Sesión: <b id="userMail"></b></span><span id="rolTxt"></span><button class="btn sm" id="outBtn" style="background:var(--side2);border-color:#3a424b;color:#fff">Cerrar sesión</button></div>
 </aside>
 <div>
-<div class="top"><button class="btn sm" id="menuBtn" aria-label="Abrir menú">☰</button><div class="who"><span id="topName"></span><span class="tag t-n" id="topRol"></span></div><nav class="vtabs" id="vtabs" aria-label="Menú del vendedor"><a href="#vender" data-k="vender"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8h9.7a1 1 0 0 0 1-.8L21 7H6"/></svg>Vender</a><a href="#caja" data-k="caja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M7 9V5h10v4M3 14h18"/></svg>Caja</a></nav><span class="sp"></span><button class="btn sm" id="temaBtn" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro / oscuro"></button><span class="dot" id="sync"><span>En línea</span></span><button class="btn sm" id="refBtn" title="Traer los últimos cambios de la nube">Actualizar</button><button class="btn sm" id="vOut">Salir</button></div>
+<div class="top"><button class="btn sm" id="menuBtn" aria-label="Abrir menú">☰</button><img class="tlogo" id="topIco" src="img/logo-tornillo.png" alt="" width="34" height="34"><div class="who"><span id="topName"></span><span class="tag t-n" id="topRol"></span></div><nav class="vtabs" id="vtabs" aria-label="Menú del vendedor"><a href="#vender" data-k="vender"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8h9.7a1 1 0 0 0 1-.8L21 7H6"/></svg>Vender</a><a href="#caja" data-k="caja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M7 9V5h10v4M3 14h18"/></svg>Caja</a></nav><span class="sp"></span><button class="btn sm" id="temaBtn" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro / oscuro"></button><span class="dot" id="sync"><span>En línea</span></span><button class="btn sm" id="refBtn" title="Traer los últimos cambios de la nube" aria-label="Actualizar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span class="bt">Actualizar</span></button><button class="btn sm" id="vOut">Salir</button></div>
 <style>
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:9px 15px;min-height:42px;font-weight:600;cursor:pointer;white-space:nowrap;text-decoration:none;color:inherit}
 .btn:hover{border-color:var(--mut)}
@@ -111,6 +121,7 @@ label.chk{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:14.
 .tabs{display:flex;gap:4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-bottom:16px;border-bottom:2px solid var(--line)}
 .tabs button{flex:none;border:0;background:none;padding:10px 14px;cursor:pointer;font-weight:600;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-2px;min-height:44px}
 .tabs button.on{color:var(--ink);border-bottom-color:var(--acc)}
+@media(max-width:600px){.tabs{flex-wrap:wrap;gap:2px 0;border-bottom:0;overflow:visible}.tabs button{padding:8px 10px;min-height:40px;border-bottom:2px solid var(--line);margin-bottom:0;flex:1 1 auto}.tabs button.on{border-bottom-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}}
 .pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
 .pills button{border:1px solid var(--line);background:var(--panel);padding:7px 13px;border-radius:999px;cursor:pointer;font-weight:600;min-height:38px}
 .pills button.on{background:var(--side);color:#fff;border-color:var(--side)}
@@ -183,7 +194,8 @@ details.dd>.in{padding:0 16px 16px}
 </div>
 
 <style>
-.posg{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:14px;align-items:start}
+.posg{display:grid;grid-template-columns:minmax(0,1fr) minmax(500px,50%);gap:14px;align-items:start}
+@media(min-width:1700px){.posg{grid-template-columns:minmax(0,1fr) minmax(640px,48%)}}
 .srch{position:relative}.srch input{padding-left:40px;font-size:18px;min-height:52px}
 .srch svg{position:absolute;left:12px;top:15px;width:22px;height:22px;color:var(--mut)}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px}
@@ -197,15 +209,31 @@ details.dd>.in{padding:0 16px 16px}
 .bin .d{padding:8px 9px 2px;font-size:14.5px;line-height:1.25;flex:1}.bin .p{padding:0 9px 8px;font:700 21px "Barlow Condensed",Arial}
 .cart{position:sticky;top:76px;display:flex;flex-direction:column;max-height:calc(100vh - 92px)}
 .cart .lines{overflow-y:auto;flex:1;margin:8px -6px;padding:0 6px;min-height:80px}
-.ln{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:9px 0;border-bottom:1px dashed var(--line)}
-.ln .d{font-size:14px;line-height:1.25}.ln .ctl{grid-column:1/-1;display:flex;gap:6px;align-items:center}
-.ln .ctl input{width:96px;min-height:36px;padding:5px 7px;text-align:right}.ln .ctl .q{width:62px}
+.ln,.lh{display:grid;grid-template-columns:minmax(0,1fr) 112px 84px 88px 30px;gap:8px;align-items:center}
+.ln{padding:6px 0;border-bottom:1px dashed var(--line)}.ln .d{font-size:13.5px;line-height:1.25;min-width:0}.ln .d .code{font-size:12px;padding:1px 5px;margin-right:2px}
+.lh{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.03em;padding:6px 0 4px;border-bottom:1px solid var(--line)}.lh .r{text-align:right}
+.qc{display:flex;gap:3px;align-items:center}.qc .q{width:46px;min-height:32px;padding:3px;text-align:center}
+.ln .pu{width:100%;min-height:32px;padding:3px 6px;text-align:right}
+.ln .st{text-align:right;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ln .qb{width:30px;height:32px;padding:0}
+.cart .ch small{font-size:13px}
+@media(max-width:600px){.cart .ch h2{font-size:20px}.cart .ch small{display:block;margin-top:2px}}
+@media(max-width:700px){.lh{display:none}.ln .qb{width:36px;height:36px}.qc .q{width:56px;min-height:36px}.ln{grid-template-columns:auto minmax(0,1fr) 36px;grid-template-areas:"d d st" "qc pu x";row-gap:6px}.ln .d{grid-area:d}.ln .st{grid-area:st;align-self:start}.qc{grid-area:qc}.ln .pu{grid-area:pu;justify-self:end;width:110px}.ln .x{grid-area:x}.ln .d{grid-column:1/3}}
 .qb{width:36px;height:36px;border:1px solid var(--line);background:var(--panel2);border-radius:8px;cursor:pointer;font-weight:700}
 .tot{border-top:2px solid var(--ink);padding-top:10px}.tot .big{display:flex;justify-content:space-between;align-items:baseline}.tot .big b{font:700 38px "Barlow Condensed",Arial}
 .pays{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .pays button{flex:1 1 auto;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 8px;cursor:pointer;font-weight:600;min-height:40px;font-size:14px}
 .pays button.on{background:var(--side);color:#fff;border-color:var(--side)}
 .mbar{display:none}
+.lgopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.lgo input{position:absolute;opacity:0}.lgp{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;height:100%;text-align:center}
+.lgp img{width:84px;height:84px;object-fit:cover;border-radius:12px}.lgp img.wide{width:100%;max-width:220px;height:84px;object-fit:contain}.lgo input:checked+.lgp{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}.lgo input:focus-visible+.lgp{outline:3px solid var(--acc)}
+.ticket .tlg{display:block;width:64px;height:64px;margin:0 auto 4px;object-fit:cover;filter:grayscale(1) contrast(1.2);border-radius:8px}
+.cbz .cbt{display:flex;justify-content:space-between;align-items:baseline;background:var(--panel2);border-radius:12px;padding:12px 16px}.cbz .cbt b{font:700 34px "Barlow Condensed",Arial}
+.cbz #mrec{font:700 28px "Barlow Condensed",Arial;min-height:56px;text-align:right}
+.billq{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.billq button{flex:1 1 90px;border:1px solid var(--line);background:var(--panel);border-radius:9px;min-height:44px;font-weight:700;cursor:pointer;font-size:15px}
+.billq button:hover{border-color:var(--ink)}.billq.add button{background:var(--panel2)}.billq .lbl{flex-basis:100%;font-size:12.5px;color:var(--mut);font-weight:600}
+.vuelto{border:2px solid var(--ok);border-radius:12px;padding:10px 16px;margin:10px 0 4px;text-align:center}.vuelto span{display:block;color:var(--mut);font-weight:600}.vuelto b{display:block;font:700 46px/1.05 "Barlow Condensed",Arial;color:var(--ok)}
+.vuelto.falta{border-color:var(--bad)}.vuelto.falta b{color:var(--bad)}.vuelto .des{font-size:14px;margin-top:4px;color:var(--ink)}
 @media(max-width:600px){.bins{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.bin{min-height:104px}.bin .d{font-size:13px}.bin .p{font-size:19px}}
 @media(max-width:1100px){.posg{grid-template-columns:1fr}.cart{position:static;max-height:none}.mbar{display:flex;position:sticky;bottom:0;z-index:30;background:var(--side);color:#fff;padding:10px 14px;border-radius:12px 12px 0 0;justify-content:space-between;align-items:center;margin:14px -4px 0}.mbar b{font:700 24px "Barlow Condensed",Arial;color:var(--acc)}}
 .ov{position:fixed;inset:0;background:rgba(10,12,15,.55);display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;z-index:100;overflow-y:auto}
@@ -266,7 +294,7 @@ function toast(msg,err){const t=document.createElement('div');t.className='toast
 
 /* ===== estado y nube ===== */
 let MAYCOL=true,sb,USER,NEG,ROL,S,LOADED=0,STK=new Map(),PMAP=new Map(),MIS=[];
-const DEFCFG={papel:'80',letra:'n',pie:'Gracias por su compra. Este comprobante no es factura electrónica.',iva:19,margen:110,ganMin:40,redondeo:50,meta:6000000,base:100000,smin:5,sinStock:true,
+const DEFCFG={logoMarca:'ico',logoTicket:true,papel:'80',letra:'n',pie:'Gracias por su compra. Este comprobante no es factura electrónica.',iva:19,margen:110,ganMin:40,redondeo:50,meta:6000000,base:100000,smin:5,sinStock:true,
   cats:['Tornillos','Tuercas','Arandelas','Chazos','Remaches','Varilla roscada','Brocas','Herramienta','Aires','Eléctricos','Correas','Frenos','Otros'],
   provs:[{n:'Proveedor general',nit:'',tel:'',contacto:'',ciudad:'',notas:''}],
   conceptos:['Arriendo','Servicios públicos (recibos)','Internet / celular','Transporte / fletes','Sueldo / ayudante','Bolsas y papelería','Impuestos y trámites','Mantenimiento','Otros'],
@@ -415,7 +443,11 @@ function xlsxOut(name,sheets){if(!window.XLSX){toast('El módulo de Excel aún n
 
 /* ===== acceso (login / negocio) ===== */
 const LOGO='<svg width="44" height="44" viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,3 35,11.5 35,28.5 20,37 5,28.5 5,11.5" fill="#ffc21a"/><polygon points="20,3 35,11.5 35,28.5 20,37" fill="#e0a800"/><circle cx="20" cy="20" r="7.5" fill="#1c2126"/><circle cx="20" cy="20" r="4" fill="#3a434c"/></svg>';
-function gate(html){$('#app').hidden=true;$('#gate').hidden=false;$('#gbox').innerHTML=`<div class="brand2">${LOGO}<div><b>Tornillería POS</b><span class="muted">Inventario y contabilidad</span></div></div>${html}`}
+function logoSrc(k){const c=(typeof S!=='undefined'&&S&&S.cfg)||{};return k==='nombre'?(c.logoNom||'img/logo-nombre.jpg'):(c.logoIco||'img/logo-tornillo.png')}
+function pintaMarca(){const c=S.cfg,full=c.logoMarca==='nombre',bx=$('#brandBox');
+  bx.classList.toggle('full',full);bx.innerHTML=full?`<img src="${logoSrc('nombre')}" alt="${esc(c.negocio)}">`:`<img src="${logoSrc('ico')}" alt="" width="42" height="42"><div><b id="brandName">${esc(c.negocio)}</b><small>Inventario y contabilidad</small></div>`;
+  $('#topIco').src=logoSrc('ico');if(c.logoIco){$('#appleIcon').href=c.logoIco}}
+function gate(html){$('#app').hidden=true;$('#gate').hidden=false;$('#gbox').innerHTML=`<img class="glogo" src="${logoSrc('nombre')}" alt="Tornillería Garcés">${html}`}
 function showLogin(msg){gate(`<form id="lf"><h2>Entrar</h2><label>Correo<input type="email" id="le" autocomplete="username" required autofocus></label><label>Clave<input type="password" id="lp" autocomplete="current-password" required></label><p class="gerr" id="lerr">${esc(msg||'')}</p><button class="btn pri" style="min-height:50px">Entrar</button><p class="muted" style="margin:0;font-size:13.5px">Las cuentas las crea el administrador del sistema.</p></form>`);
   $('#le').focus();$('#lf').onsubmit=async e=>{e.preventDefault();$('#lerr').textContent='';const b=e.target.querySelector('button');b.disabled=true;b.textContent='Entrando…';
     const{data,error}=await sb.auth.signInWithPassword({email:$('#le').value.trim(),password:$('#lp').value});b.disabled=false;b.textContent='Entrar';
@@ -452,13 +484,13 @@ function buildNav(){const iv=invValor();const cnt={productos:iv.ag+iv.pe,precios
 const VIEWS={};
 function route(){if(!S)return;clearObs();let k=(location.hash||'#inicio').slice(1);if(!VIEWS[k])k='inicio';if(ROL==='vendedor'&&!VEND.includes(k)){k='vender';history.replaceState(null,'','#vender')}
   buildNav();$$('#nav a,#vtabs a').forEach(a=>a.classList.toggle('on',a.dataset.k===k));$('#side').classList.remove('open');
-  $('#brandName').textContent=S.cfg.negocio;$('#topName').textContent=S.cfg.negocio;$('#topRol').textContent=RN[ROL]||ROL;document.title=S.cfg.negocio+' · '+TITLES[k];
+  pintaMarca();$('#topName').textContent=S.cfg.negocio;$('#topRol').textContent=RN[ROL]||ROL;document.title=S.cfg.negocio+' · '+TITLES[k];
   try{VIEWS[k]()}catch(e){console.error(e);$('#main').innerHTML=`<div class="card"><h2>Ocurrió un error</h2><p class="muted">${esc(e.message)}</p></div>`}window.scrollTo(0,0)}
 function go(k){if(location.hash==='#'+k)route();else location.hash=k}
 $('#menuBtn').onclick=e=>{e.stopPropagation();$('#side').classList.add('open')};
 document.addEventListener('click',e=>{const s=$('#side');if(s.classList.contains('open')&&!s.contains(e.target))s.classList.remove('open')});
 $('#refBtn').onclick=()=>refrescar();
-const pintaTema=()=>{const d=document.documentElement.dataset.theme==='dark';$('#temaBtn').innerHTML=d?'☀ Claro':'☾ Oscuro'};pintaTema();
+const pintaTema=()=>{const d=document.documentElement.dataset.theme==='dark';$('#temaBtn').innerHTML=d?'<span aria-hidden="true">☀</span><span class="bt">Claro</span>':'<span aria-hidden="true">☾</span><span class="bt">Oscuro</span>'};pintaTema();
 $('#temaBtn').onclick=()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('tp_tema',n)}catch(e){}pintaTema();route()};$('#outBtn').onclick=()=>ask('¿Cerrar la sesión en este equipo?','Cerrar sesión',salir);$('#vOut').onclick=()=>ask('¿Salir del programa en este equipo?','Salir',salir);
 window.addEventListener('hashchange',route);
 
@@ -503,16 +535,17 @@ function renderRes(){const r=buscar($('#q').value,PCAT,60);
   $$('#res .bin').forEach(b=>b.onclick=()=>{addCart(PMAP.get(b.dataset.id));$('#q').select()})}
 function addCart(p,c=1){const l=CART.find(x=>x.pid===p.id);if(l)l.cant+=c;else CART.push({pid:p.id,cant:c,precio:p.precio,man:false});const t=CART.find(x=>x.pid===p.id).cant;if(t>stock(p.id))toast(`Ojo: solo hay ${nf(stock(p.id))} de ${p.desc}`,1);renderCart()}
 function renderCart(){const box=$('#cartBox');if(!box)return;CART=CART.filter(l=>PMAP.has(l.pid));CART.forEach(l=>{if(!l.man)l.precio=precioPara(PMAP.get(l.pid),l.cant)});const tot=CART.reduce((a,l)=>a+l.cant*l.precio,0),g=CART.reduce((a,l)=>a+l.cant*(l.precio-PMAP.get(l.pid).costo),0);
-  box.innerHTML=`<div class="ch"><h2>Venta actual</h2>${CART.length?'<button class="btn sm ghost bad" id="vaciar">Vaciar</button>':''}</div>
-  <div class="lines">${CART.length?CART.map((l,i)=>{const p=PMAP.get(l.pid),m=mayInfo(p);return `<div class="ln"><div class="d"><span class="code">${esc(p.codigo)}</span> ${esc(p.desc)}${m?(!l.man&&l.cant>=m.c?` <span class="tag t-ok">Mayorista</span>`:!l.man?`<br><small class="muted">Desde ${nf(m.c)} u: ${money(m.v)} c/u</small>`:''):''}</div><b class="r">${money(l.cant*l.precio)}</b>
-   <div class="ctl"><button class="qb" data-m="${i}" aria-label="Menos">−</button><input class="q" type="number" min="0" step="any" value="${l.cant}" data-q="${i}" aria-label="Cantidad"><button class="qb" data-p="${i}" aria-label="Más">+</button><span class="muted" style="margin-left:auto">c/u</span><input type="number" min="0" step="any" value="${l.precio}" data-pr="${i}" aria-label="Precio unitario"${ROL==='vendedor'?' readonly tabindex="-1" title="Solo el dueño o un administrador puede cambiar el precio"':''}><button class="qb" data-x="${i}" aria-label="Quitar">✕</button></div></div>`}).join(''):'<p class="empty">Toque un producto para agregarlo.</p>'}</div>
+  const und=CART.reduce((a,l)=>a+l.cant,0);
+  box.innerHTML=`<div class="ch"><h2>Venta actual ${CART.length?`<small class="muted">${CART.length} ${CART.length===1?'producto':'productos'} · ${nf(und)} und</small>`:''}</h2>${CART.length?'<button class="btn sm ghost bad" id="vaciar">Vaciar</button>':''}</div>
+  ${CART.length?'<div class="lh"><span>Producto</span><span>Cantidad</span><span class="r">Precio c/u</span><span class="r">Subtotal</span><span></span></div>':''}
+  <div class="lines">${CART.length?CART.map((l,i)=>{const p=PMAP.get(l.pid),m=mayInfo(p);return `<div class="ln"><div class="d"><span class="code">${esc(p.codigo)}</span> ${esc(p.desc)}${m?(!l.man&&l.cant>=m.c?` <span class="tag t-ok">Mayorista</span>`:!l.man?`<br><small class="muted">Desde ${nf(m.c)} u: ${money(m.v)} c/u</small>`:''):''}</div>
+   <div class="qc"><button class="qb" data-m="${i}" aria-label="Menos">−</button><input class="q" type="number" min="0" step="any" value="${l.cant}" data-q="${i}" aria-label="Cantidad"><button class="qb" data-p="${i}" aria-label="Más">+</button></div><input class="pu" type="number" min="0" step="any" value="${l.precio}" data-pr="${i}" aria-label="Precio unitario"${ROL==='vendedor'?' readonly tabindex="-1" title="Solo el dueño o un administrador puede cambiar el precio"':''}><b class="st">${money(l.cant*l.precio)}</b><button class="qb x" data-x="${i}" aria-label="Quitar">✕</button></div>`}).join(''):'<p class="empty">Toque un producto para agregarlo.</p>'}</div>
   <div class="tot"><div class="big"><span>Total</span><b>${money(tot)}</b></div><div class="muted" style="font-size:13px">IVA incluido ${money(tot-tot/(1+S.cfg.iva/100))}<span class="own"> · Ganancia ${money(g)}</span></div>
   <div class="pays">${S.cfg.pagos.map(p=>`<button data-pg="${esc(p)}" class="${p===PAGO?'on':''}">${esc(p)}</button>`).join('')}</div>
-  ${isFiado(PAGO)?fiaBox(tot):`<div class="row"><label>Recibido<input id="recib" type="number" min="0" step="any" placeholder="${tot}"></label><label>Cambio<input id="cambio" readonly value="$0"></label></div>
-  <label style="margin-top:8px">Cliente (opcional)<input id="cli" placeholder="Nombre o teléfono"></label>`}
-  <button class="btn pri" id="cobrar" style="width:100%;margin-top:12px;min-height:54px;font-size:19px" ${CART.length?'':'disabled'}>Cobrar ${money(tot)}</button></div>`;
+  ${isFiado(PAGO)?fiaBox(tot):''}
+  <button class="btn pri" id="cobrar" style="width:100%;margin-top:10px;min-height:54px;font-size:19px" ${CART.length?'':'disabled'}>Cobrar ${money(tot)}</button></div>`;
   if($('#mbarN')){$('#mbarN').textContent=CART.length+(CART.length===1?' producto':' productos');$('#mbarT').textContent=money(tot)}
-  if($('#recib'))$('#recib').oninput=()=>{const r=num($('#recib').value);$('#cambio').value=r?money(r-tot):'$0'};bindFia();
+  bindFia();
   $$('[data-m]').forEach(b=>b.onclick=()=>{const l=CART[b.dataset.m];l.cant=Math.max(0,l.cant-1);if(!l.cant)CART.splice(b.dataset.m,1);renderCart()});
   $$('[data-p]').forEach(b=>b.onclick=()=>addCart(PMAP.get(CART[b.dataset.p].pid)));$$('[data-x]').forEach(b=>b.onclick=()=>{CART.splice(b.dataset.x,1);renderCart()});
   $$('[data-q]').forEach(b=>b.onchange=()=>{const v=num(b.value);if(v<=0)CART.splice(b.dataset.q,1);else CART[b.dataset.q].cant=v;renderCart()});
@@ -521,9 +554,38 @@ function renderCart(){const box=$('#cartBox');if(!box)return;CART=CART.filter(l=
   const vz=$('#vaciar');if(vz)vz.onclick=()=>{CART=[];renderCart()};
   $('#cobrar').onclick=()=>{if(!CART.length)return;if(CART.some(l=>l.cant>stock(l.pid))&&!S.cfg.sinStock){toast('Hay productos sin stock suficiente.',1);return}
     const fia=isFiado(PAGO);if(fia&&!CLI){toast('Elija el cliente que queda debiendo.',1);$('#cliQ')?.focus();return}
-    const r=fia?0:num($('#recib').value);if(PAGO==='Efectivo'&&r&&r<tot){toast('El valor recibido es menor que el total.',1);return}
-    const cl=fia?S.clientes.find(c=>c.id===CLI):null;
-    quiet(busy('Guardando venta…',async()=>{const v=await registrarVenta(CART,PAGO,fia?0:(r||tot),fia?cl.nombre:$('#cli').value.trim(),fia?CLI:null);CART=[];CLI=null;PAGO='Efectivo';renderCart();renderRes();buildNav();ticketModal(v,true)}))}}
+    if(!fia){cobroModal(tot);return}
+    const cl=S.clientes.find(c=>c.id===CLI);
+    quiet(busy('Guardando venta…',async()=>{const v=await registrarVenta(CART,PAGO,0,cl.nombre,CLI);finVenta(v)}))}}
+function finVenta(v){CART=[];CLI=null;PAGO='Efectivo';renderCart();renderRes();buildNav();ticketModal(v,true)}
+/* monedero: calcula las vueltas */
+function sugeridos(t){const r=new Set();[1000,2000,5000,10000,20000,50000,100000].forEach(u=>{const x=Math.ceil(t/u)*u;if(x>t)r.add(x)});return [...r].sort((a,b)=>a-b).slice(0,4)}
+function desglose(v){const out=[];let x=Math.round(v);for(const d of [100000,50000,20000,10000,5000,2000,1000,500,200,100,50]){const n=Math.floor(x/d);if(n){out.push(`${n} × ${money(d)}`);x-=n*d}}return{out,resto:x}}
+function cobroModal(tot){let pago=isFiado(PAGO)?'Efectivo':PAGO;const pagos=S.cfg.pagos.filter(p=>!isFiado(p));
+  const o=modal(`<div class="mh"><h2>Cobrar</h2><button class="btn ghost" data-close aria-label="Cerrar">✕</button></div><div class="cbz">
+  <div class="cbt"><span>Valor de la venta</span><b>${money(tot)}</b></div>
+  <div class="pays" id="mpg">${pagos.map(p=>`<button data-mp="${esc(p)}" class="${p===pago?'on':''}">${esc(p)}</button>`).join('')}</div>
+  <div id="efx"><label>¿Con cuánto paga el cliente?<input id="mrec" type="text" inputmode="numeric" autocomplete="off" placeholder="${money(tot)}"></label>
+   <div class="vuelto" id="mvz"><span>Valor a devolver</span><b id="mvu">$0</b><div class="des" id="mdes"></div></div>
+   <div class="billq"><span class="lbl">Toque el billete con que le pagan</span><button data-set="${tot}">Exacto</button>${sugeridos(tot).map(x=>`<button data-set="${x}">${money(x)}</button>`).join('')}</div>
+   <div class="billq add"><span class="lbl">O sume billete por billete</span>${[2000,5000,10000,20000,50000,100000].map(x=>`<button data-add="${x}">+${money(x)}</button>`).join('')}<button data-set="0" aria-label="Borrar">Borrar</button></div>
+</div>
+  <label style="margin-top:12px">Cliente (opcional)<input id="mcli" placeholder="Nombre o teléfono"></label></div>
+  <div class="mf"><button class="btn" data-close>Volver</button><button class="btn pri" id="mok" style="min-width:200px;min-height:50px;font-size:17px">Confirmar venta</button></div>`);
+  const R=o.querySelector('#mrec'),val=()=>num(String(R.value).replace(/[^0-9]/g,''));
+  const pinta=()=>{const ef=pago==='Efectivo';o.querySelector('#efx').hidden=!ef;if(!ef)return;const r=val()||tot,d=r-tot,z=o.querySelector('#mvz');
+    z.classList.toggle('falta',d<0);o.querySelector('#mvz span').textContent=d<0?'Falta por pagar':'Valor a devolver';o.querySelector('#mvu').textContent=money(Math.abs(d));
+    const ds=desglose(d);o.querySelector('#mdes').innerHTML=d>0?'Entregue: '+ds.out.join(' + ')+(ds.resto?` (y ${money(ds.resto)} suelto)`:''):d===0?'Pago exacto, no hay vueltas.':'';
+    o.querySelector('#mok').disabled=d<0};
+  const fmt=()=>{const v=val();R.value=v?nf(v):''};
+  R.oninput=()=>{fmt();pinta()};
+  o.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{const v=+b.dataset.set;R.value=v?nf(v):'';pinta();R.focus()});
+  o.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{R.value=nf(val()+ +b.dataset.add);pinta()});
+  o.querySelectorAll('[data-mp]').forEach(b=>b.onclick=()=>{pago=b.dataset.mp;o.querySelectorAll('[data-mp]').forEach(x=>x.classList.toggle('on',x===b));pinta();if(pago==='Efectivo')R.focus()});
+  const ok=()=>{const ef=pago==='Efectivo',r=ef?(val()||tot):tot;if(ef&&r<tot){toast('Lo que paga el cliente es menos que el total.',1);return}
+    o.remove();PAGO=pago;quiet(busy('Guardando venta…',async()=>{const v=await registrarVenta(CART,pago,r,o.querySelector('#mcli').value.trim(),null);finVenta(v)}))};
+  o.querySelector('#mok').onclick=ok;R.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ok()}};
+  pinta();setTimeout(()=>{if(pago==='Efectivo')R.focus();else o.querySelector('#mok').focus()},50)}
 function fiaBox(tot){const cl=CLI&&S.clientes.find(c=>c.id===CLI);if(!cl)return `<div class="card" style="padding:12px;background:var(--panel2);margin-top:4px"><label>Cliente que queda debiendo<div class="srch" style="margin-top:4px"><input id="cliQ" placeholder="Nombre, teléfono o cédula" autocomplete="off" style="padding-left:12px;font-size:16px;min-height:44px"><div class="sug" id="cliSug" hidden></div></div></label></div>`;
   const x=cartera().map.get(cl.id),sal=x?x.saldo:0,pasa=cl.cupo&&sal+tot>cl.cupo;
   return `<div class="card" style="padding:12px;background:var(--panel2);margin-top:4px"><div class="ch"><div><b>${esc(cl.nombre)}</b>${cl.tel?`<br><small class="muted">${esc(cl.tel)}</small>`:''}</div><button class="btn sm" id="cliCambiar">Cambiar</button></div>
@@ -544,7 +606,7 @@ function estiloImpresion(){const p=PAPEL[S?.cfg?.papel]||PAPEL['80'],g=S?.cfg?.l
 function imprimir(){estiloImpresion();try{window.print()}catch(e){toast('La impresión no está disponible en este equipo.',1)}}
 function ticketModal(v,nueva){if(!v)return;const c=S.cfg;
   const o=modal(`<div class="mh"><h2>${nueva?'Venta registrada':'Venta #'+v.num}</h2><button class="btn ghost" data-close aria-label="Cerrar">✕</button></div>${v.anulada?'<p><span class="tag t-bad">ANULADA</span></p>':''}
-  <div id="printArea"><div class="ticket"><h4>${esc(c.negocio)}</h4><div class="c">${c.nit?'NIT '+esc(c.nit)+'<br>':''}${c.dir?esc(c.dir)+'<br>':''}${c.tel?'Tel. '+esc(c.tel):''}</div><hr>
+  <div id="printArea"><div class="ticket">${c.logoTicket!==false?`<img class="tlg" src="${logoSrc('ico')}" alt="">`:''}<h4>${esc(c.negocio)}</h4><div class="c">${c.nit?'NIT '+esc(c.nit)+'<br>':''}${c.dir?esc(c.dir)+'<br>':''}${c.tel?'Tel. '+esc(c.tel):''}</div><hr>
   <div>Comprobante de venta N° ${v.num}<br>${fd(v.fecha)} ${esc(v.hora)}${v.cliente?'<br>Cliente: '+esc(v.cliente):''}</div><hr>
   <table>${v.items.map(i=>`<tr><td colspan="2">${esc(i.desc)}</td></tr><tr><td>${nf(i.cant)} x ${money(i.precio)}</td><td style="text-align:right">${money(i.cant*i.precio)}</td></tr>`).join('')}</table><hr>
   <table><tr><td><b>TOTAL</b></td><td style="text-align:right"><b>${money(v.total)}</b></td></tr><tr><td>IVA incluido</td><td style="text-align:right">${money(v.total-v.total/(1+c.iva/100))}</td></tr>${isFiado(v.pago)?`<tr><td>${esc(v.pago)}</td><td></td></tr>`:`<tr><td>${esc(v.pago)}</td><td style="text-align:right">${money(v.recibido)}</td></tr>`}${isFiado(v.pago)?`<tr><td colspan="2">Queda debiendo: ${esc(v.cliente)}</td></tr>${v.clienteId?`<tr><td>Saldo total pendiente</td><td style="text-align:right">${money(cartera().map.get(v.clienteId)?.saldo||0)}</td></tr>`:''}`:''}${v.pago==='Efectivo'?`<tr><td>Cambio</td><td style="text-align:right">${money(v.recibido-v.total)}</td></tr>`:''}</table><hr><div class="c">${esc(c.pie)}</div></div></div>
@@ -569,7 +631,7 @@ VIEWS.ventas=()=>{const t=today();if(!VF.d1){VF.d1=rangoMes(t)[0];VF.d2=t}
 /* ===== PRODUCTOS ===== */
 let PF={q:'',cat:'',prov:'',est:'',pg:0};
 VIEWS.productos=()=>{const iv=invValor();
-  $('#main').innerHTML=`<div class="head"><div><h1>Productos e inventario</h1><p>${S.productos.filter(p=>p.activo).length} productos activos.</p></div><div class="row own"><button class="btn" id="xp">Exportar a Excel</button><button class="btn" id="ip">Importar Excel</button><button class="btn pri" id="np">Nuevo producto</button></div></div>
+  $('#main').innerHTML=`<div class="head"><div><h1>Productos e inventario</h1><p>${S.productos.filter(p=>p.activo).length} productos activos.</p></div><div class="row own"><button class="btn" id="xp">Exportar a Excel</button><button class="btn" id="ip">Importar Excel o PDF</button><button class="btn pri" id="np">Nuevo producto</button></div></div>
   <div class="kpis own"><div class="kpi"><span>Inventario a costo</span><div class="num">${money(iv.c)}</div></div><div class="kpi"><span>A precio de venta</span><div class="num">${money(iv.v)}</div></div><div class="kpi"><span>Ganancia potencial</span><div class="num pos">${money(iv.v-iv.c)}</div></div><div class="kpi"><span>Agotados / bajos</span><div class="num"><span class="neg">${iv.ag}</span> / <span style="color:var(--warn)">${iv.pe}</span></div></div></div>
   <div class="card"><div class="row"><label style="flex:2 1 240px">Buscar<input id="pq" value="${esc(PF.q)}" placeholder="Código o descripción"></label><label>Categoría<select id="pc"><option value="">Todas</option>${S.cfg.cats.map(c=>`<option ${c===PF.cat?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
   <label>Proveedor<select id="pv"><option value="">Todos</option>${S.cfg.provs.map(p=>`<option ${p.n===PF.prov?'selected':''}>${esc(p.n)}</option>`).join('')}</select></label>
@@ -596,7 +658,8 @@ function prodModal(p){const nuevo=!p;p=p||{codigo:'',desc:'',cat:S.cfg.cats[0],p
   <div class="row"><label>Costo unitario con IVA<input id="fco" type="number" min="0" step="any" value="${p.costo}"></label><label>% de ganancia<input id="fgp" type="number" step="any" placeholder="Ej: ${ganCat(p.cat)}"></label><label>Precio de venta<input id="fpr" type="number" min="0" step="any" value="${p.precio}"></label></div>
   <div id="fmg"></div>
   <div class="card" style="background:var(--panel2);padding:12px;margin:0"><b>Precio mayorista</b> <span class="muted">(opcional)</span>${MAYCOL?`<div class="row" style="margin-top:6px"><label>Precio mayorista c/u<input id="fpm" type="number" min="0" step="any" value="${p.pmay||''}" placeholder="${S.cfg.mayDesc>0?S.cfg.mayDesc+'% menos (general)':'Sin mayorista'}"></label><label>Desde cuántas unidades<input id="fcm" type="number" min="0" step="any" value="${p.cmay||''}" placeholder="${S.cfg.mayCant} (general)"></label></div><p id="fmy" class="muted" style="margin:6px 0 0"></p>`:'<p class="muted" style="margin:6px 0 0">Falta correr <b>mayorista.sql</b> en Supabase para guardar precios mayoristas.</p>'}</div>${nuevo?`<label>Stock inicial<input id="fst" type="number" min="0" step="any" value="0"></label>`:`<label class="chk"><input type="checkbox" id="fact" ${p.activo?'':'checked'}> Producto inactivo (no aparece en Vender)</label>`}</div>
-  <div class="mf"><button class="btn" data-close>Cancelar</button><button class="btn pri" id="fsave">Guardar</button></div>`);
+  <div class="mf">${!nuevo?'<button class="btn ghost" id="fpq" style="margin-right:auto">Pasar paquete a unidades</button>':''}<button class="btn" data-close>Cancelar</button><button class="btn pri" id="fsave">Guardar</button></div>`);
+  if(!nuevo)o.querySelector('#fpq').onclick=()=>{o.remove();unidadesModal(p)};
   const $o=s=>o.querySelector(s);const my=()=>{if(!MAYCOL)return;const c=num($o('#fco').value),t={precio:num($o('#fpr').value),pmay:num($o('#fpm').value),cmay:num($o('#fcm').value)},m=mayInfo(t),e=m&&evalPrecio(c,m.v,$o('#fcat').value);
     $o('#fmy').innerHTML=m?`Desde <b>${nf(m.c)}</b> unidades se cobra <b>${money(m.v)}</b> c/u (${pct(1-m.v/t.precio)} menos)${e?` · gana ${pct(e.g)} sobre el costo <span class="tag ${e.cls}">${e.n}</span>`:''}`:t.pmay>=t.precio&&t.pmay?'<span class="neg">El precio mayorista debe ser menor que el precio normal.</span>':'Este producto se vende siempre al mismo precio.'};
   const mg=(keepG)=>{my();const c=num($o('#fco').value),pr=num($o('#fpr').value);if(!keepG)$o('#fgp').value=c&&pr?Math.round((pr-c)/c*1000)/10:'';$o('#fmg').innerHTML=evalHTML(c,pr,$o('#fcat').value);
@@ -618,10 +681,34 @@ function ajusteModal(p){const s=stock(p.id);
   const o=modal(`<div class="mh"><h2>Ajustar inventario</h2><button class="btn ghost" data-close aria-label="Cerrar">✕</button></div><p><span class="code">${esc(p.codigo)}</span> ${esc(p.desc)}</p>
   <div class="row"><label>Stock en el sistema<input value="${nf(s)}" readonly></label><label>Conteo físico real<input id="ac" type="number" min="0" step="any" autofocus></label><label>Diferencia<input id="ad" readonly></label></div>
   <label style="margin-top:10px">Motivo<select id="am"><option>Conteo físico</option><option>Daño o pérdida</option><option>Uso interno</option><option>Devolución a proveedor</option><option>Otro</option></select></label>
-  <div class="mf"><button class="btn" data-close>Cancelar</button><button class="btn pri" id="as">Guardar ajuste</button></div>`);
+  <div class="mf"><button class="btn ghost" id="apq" style="margin-right:auto">¿Es un paquete? Pasar a unidades</button><button class="btn" data-close>Cancelar</button><button class="btn pri" id="as">Guardar ajuste</button></div>`);
+  o.querySelector('#apq').onclick=()=>{o.remove();unidadesModal(p)};
   o.querySelector('#ac').oninput=e=>{const d=num(e.target.value)-s;o.querySelector('#ad').value=(d>0?'+':'')+nf(d)};
   o.querySelector('#as').onclick=()=>{const v=o.querySelector('#ac').value;if(v===''){toast('Escriba el conteo.',1);return}const d=num(v)-s;if(!d){o.remove();return}
     quiet(busy('Guardando ajuste…',async()=>{await insMov(p.id,'Ajuste',d,p.costo,o.querySelector('#am').value);o.remove();toast('Ajuste guardado');route()}))}}
+
+/* paquete o kit -> unidades sueltas */
+function unidadesModal(p){const s=stock(p.id);
+  const o=modal(`<div class="mh"><h2>Pasar paquete a unidades</h2><button class="btn ghost" data-close aria-label="Cerrar">✕</button></div>
+  <p style="margin-top:0"><span class="code">${esc(p.codigo)}</span> ${esc(p.desc)}</p>
+  <p class="muted" style="margin-top:0">Sirve cuando un producto quedó registrado por paquete, caja o kit (por ejemplo abrazaderas o el pedido de Temu) y se vende por unidad. El sistema multiplica el stock, divide el costo y deja el precio por unidad.</p>
+  <div class="row"><label>Hoy hay<input value="${nf(s)} ${esc((p.unidad||'Unidad').toLowerCase())}" readonly></label><label>Unidades que trae cada uno<input id="un" type="number" min="2" step="1" autofocus placeholder="Ej: 100"></label></div>
+  <label style="margin-top:10px">Descripción<input id="ud2" value="${esc(p.desc)}"></label>
+  <div class="row" style="margin-top:10px"><label>Costo por unidad<input id="uc" readonly></label><label>Precio de venta por unidad<input id="up" type="number" min="0" step="any"></label></div>
+  <div id="uev2" style="margin-top:8px"></div><p id="ures" class="note" style="margin-top:10px" hidden></p>
+  <div class="mf"><button class="btn" data-close>Cancelar</button><button class="btn pri" id="uok" disabled>Pasar a unidades</button></div>`);
+  const $o=x=>o.querySelector(x);let n=0;
+  const calc=(setP)=>{n=Math.floor(num($o('#un').value));const ok=n>=2;$o('#uok').disabled=!ok;$o('#ures').hidden=!ok;if(!ok){$o('#uc').value='';$o('#uev2').innerHTML='';return}
+    const c=r2(p.costo/n);$o('#uc').value=money2(c);if(setP)$o('#up').value=Math.max(redondear(p.precio/n,S.cfg.redondeo),0);
+    $o('#uev2').innerHTML=evalHTML(c,num($o('#up').value),p.cat);$o('#uev2').querySelectorAll('[data-setp]').forEach(b=>b.onclick=()=>{$o('#up').value=b.dataset.setp;calc()});
+    $o('#ures').hidden=false;$o('#ures').innerHTML=`Quedarán <b>${nf(Math.max(s,0)*n)} unidades</b> a ${money2(c)} de costo y ${money(num($o('#up').value))} de precio c/u.`};
+  $o('#un').oninput=()=>calc(true);$o('#up').oninput=()=>calc();
+  $o('#uok').onclick=()=>{const c=r2(p.costo/n),pr=num($o('#up').value);if(!pr){toast('Escriba el precio por unidad.',1);return}
+    const d=$o('#ud2').value.trim().toUpperCase()||p.desc,pm=p.pmay?Math.max(redondear(p.pmay/n,S.cfg.redondeo),0):null;
+    quiet(busy('Pasando a unidades…',async()=>{const nv={...p,desc:d,unidad:'Unidad',costo:c,precio:pr,pmay:pm&&pm<pr?pm:null,cmay:pm&&pm<pr?p.cmay:null};
+      await db(sb.from('productos').update(rowP(nv)).eq('id',p.id));Object.assign(p,nv);
+      if(s>0)await insMov(p.id,'Ajuste',s*(n-1),c,`Paquete a unidades (×${n})`);
+      o.remove();toast(`Listo: ${nf(stock(p.id))} unidades de ${p.desc}`);buildNav();route()}))}}
 
 /* ===== PRECIOS ===== */
 let PR={tab:'uno',uq:'',uid:null,cc:'',ccat:'',civa:false,cat:'',prov:'',solo:'todos',modo:'gan',val:null,red:null,off:new Set()};
@@ -693,7 +780,7 @@ function prLista(){const cats=[...new Set(S.productos.filter(p=>p.activo).map(p=
 
 /* ===== COMPRAS ===== */
 VIEWS.compras=()=>{const L=[...S.compras].reverse(),t=today(),[m1,m2]=rangoMes(t),st=stats(m1,m2);const deuda=S.compras.filter(c=>c.pago==='A crédito'&&!c.pagada).reduce((a,c)=>a+c.total,0);
-  $('#main').innerHTML=`<div class="head"><div><h1>Compras</h1><p>La mercancía que llega suma al stock y actualiza el costo promedio.</p></div><div class="row"><button class="btn" id="imp">Importar Excel del proveedor</button><button class="btn pri" id="nc">Nueva compra</button></div></div>
+  $('#main').innerHTML=`<div class="head"><div><h1>Compras</h1><p>La mercancía que llega suma al stock y actualiza el costo promedio.</p></div><div class="row"><button class="btn" id="imp">Importar Excel o PDF del proveedor</button><button class="btn pri" id="nc">Nueva compra</button></div></div>
   <div class="kpis"><div class="kpi"><span>Compras de ${MESES[parseD(t).getMonth()]}</span><div class="num">${money(st.compras)}</div></div><div class="kpi"><span>Pagadas con plata propia</span><div class="num">${money(st.compPropio)}</div></div><div class="kpi"><span>Se debe a proveedores</span><div class="num ${deuda?'neg':''}">${money(deuda)}</div></div></div>
   <div class="card">${L.length?`<div class="scroll"><table class="stack"><thead><tr><th>N°</th><th>Fecha</th><th>Proveedor</th><th>Factura</th><th class="r">Productos</th><th>Pagado con</th><th class="r">Total</th></tr></thead><tbody>${L.map(c=>`<tr class="click" data-c="${c.id}"><td>C-${c.num}</td><td>${fd(c.fecha)}</td><td>${esc(c.prov)}</td><td>${esc(c.factura)}</td><td class="r">${c.items.length}</td><td>${esc(c.pago)}${c.pago==='A crédito'?(c.pagada?' <span class="tag t-ok">Pagada</span>':' <span class="tag t-warn">Pendiente</span>'):''}</td><td class="r"><b>${money(c.total)}</b></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">Aún no hay compras. Cuando llegue mercancía, regístrela aquí o importe el Excel del proveedor.</p>'}</div>`;
   $('#nc').onclick=()=>compraModal();$('#imp').onclick=()=>importModal('compra');$$('[data-c]').forEach(r=>r.onclick=()=>verCompra(S.compras.find(c=>c.id===r.dataset.c)))};
@@ -1036,6 +1123,14 @@ const guardar=(msg,fn)=>!gestor()?toast('Solo el dueño o un administrador puede
 function ajNegocio(){const c=S.cfg;
   $('#ajb').innerHTML=`<div class="card" style="max-width:760px"><h3>Datos que salen en el comprobante</h3><div class="grid"><label>Nombre del negocio<input id="c_negocio" value="${esc(c.negocio)}"></label><div class="row"><label>NIT o cédula<input id="c_nit" value="${esc(c.nit)}"></label><label>Teléfono<input id="c_tel" value="${esc(c.tel)}"></label></div><label>Dirección<input id="c_dir" value="${esc(c.dir)}"></label><label>Mensaje al pie del comprobante<input id="c_pie" value="${esc(c.pie)}"></label></div>
   <div class="mf"><button class="btn pri" id="sv">Guardar</button></div></div>
+  <div class="card" style="max-width:760px;margin-top:16px" id="logoCard"><h3>Logo del negocio</h3>
+  <p class="muted" style="margin-top:0">Escoja cómo se ve la marca en el menú. Puede cambiar las imágenes por otras; el sistema las recorta y achica solo.</p>
+  <div class="lgopts"><label class="lgo"><input type="radio" name="lgm" value="ico" ${c.logoMarca!=='nombre'?'checked':''}><span class="lgp"><img src="${logoSrc('ico')}" id="lgIco" alt=""><b>Solo el tornillo</b><small>Tornillo + nombre escrito</small></span></label>
+   <label class="lgo"><input type="radio" name="lgm" value="nombre" ${c.logoMarca==='nombre'?'checked':''}><span class="lgp"><img src="${logoSrc('nombre')}" id="lgNom" alt="" class="wide"><b>Logo con nombre</b><small>La imagen completa</small></span></label></div>
+  <div class="mf" style="justify-content:flex-start"><label class="btn sm">Cambiar tornillo<input type="file" accept="image/*" id="upIco" hidden></label><label class="btn sm">Cambiar logo con nombre<input type="file" accept="image/*" id="upNom" hidden></label>${c.logoIco||c.logoNom?'<button class="btn sm ghost" id="lgReset">Volver al logo original</button>':''}</div>
+  <label class="chk" style="margin-top:6px"><input type="checkbox" id="c_ltk" ${c.logoTicket!==false?'checked':''}> Imprimir el tornillo en el comprobante</label>
+  <p class="muted" style="font-size:13.5px">Ícono del celular: en el iPhone abra el programa en Safari, toque Compartir → "Agregar a inicio". En Android, en Chrome: menú ⋮ → "Agregar a la pantalla principal". Si ya lo tenía agregado, bórrelo y vuelva a agregarlo para que salga el tornillo.</p>
+  <div class="mf"><button class="btn pri" id="svLogo">Guardar logo</button></div></div>
   <div class="card" style="max-width:760px;margin-top:16px" id="impCard"><h3>Impresora de comprobantes</h3>
   <p class="muted" style="margin-top:0">Sirve cualquier impresora POS (térmica) que esté instalada en el computador. Conéctela, instálela como cualquier impresora y aquí escoja el tamaño del papel.</p>
   <div class="fg"><label>Tamaño del papel<select id="c_papel">${Object.entries(PAPEL).map(([k,p])=>`<option value="${k}" ${String(c.papel||'80')===k?'selected':''}>${p.t}</option>`).join('')}</select><small>Viene escrito en el rollo o en la caja de la impresora.</small></label>
@@ -1043,6 +1138,14 @@ function ajNegocio(){const c=S.cfg;
   <label>Imprimir al cobrar <span class="muted" style="font-weight:400">(en este equipo)</span><select id="c_auto"><option value="0">No, solo cuando toque Imprimir</option><option value="1" ${autoImp()?'selected':''}>Sí, imprimir apenas se cobre</option></select><small>Se guarda solo en este computador, para que el celular no intente imprimir.</small></label></div>
   <div class="mf"><button class="btn" id="tprueba">Imprimir prueba</button><button class="btn pri" id="svImp">Guardar impresora</button></div></div>`;
   $('#sv').onclick=()=>{const n=$('#c_negocio').value.trim();if(!n){toast('El nombre no puede quedar vacío.',1);return}guardar('Datos del negocio guardados',async()=>{c.negocio=n;['nit','tel','dir','pie'].forEach(k=>c[k]=$('#c_'+k).value.trim())})};
+  let nIco=c.logoIco||'',nNom=c.logoNom||'';
+  const leerImg=(f,cuad)=>new Promise((ok,no)=>{if(!f)return no();const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{let sw=im.width,sh=im.height,sx=0,sy=0,W,H;
+    if(cuad){const m=Math.min(sw,sh);sx=(sw-m)/2;sy=(sh-m)/2;sw=sh=m;W=H=256}else{const r=Math.min(1,800/sw);W=Math.round(sw*r);H=Math.round(sh*r)}
+    const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(im,sx,sy,sw,sh,0,0,W,H);ok(cv.toDataURL('image/jpeg',.85))};im.onerror=no;im.src=rd.result};rd.readAsDataURL(f)});
+  $('#upIco').onchange=e=>leerImg(e.target.files[0],1).then(u=>{nIco=u;$('#lgIco').src=u;toast('Imagen lista. Toque Guardar logo.')}).catch(()=>toast('No se pudo leer la imagen.',1));
+  $('#upNom').onchange=e=>leerImg(e.target.files[0],0).then(u=>{nNom=u;$('#lgNom').src=u;toast('Imagen lista. Toque Guardar logo.')}).catch(()=>toast('No se pudo leer la imagen.',1));
+  const lr=$('#lgReset');if(lr)lr.onclick=()=>{nIco='';nNom='';$('#lgIco').src='img/logo-tornillo.png';$('#lgNom').src='img/logo-nombre.jpg'};
+  $('#svLogo').onclick=()=>guardar('Logo guardado',async()=>{c.logoMarca=document.querySelector('[name=lgm]:checked').value;c.logoIco=nIco;c.logoNom=nNom;c.logoTicket=$('#c_ltk').checked});
   const leerImp=()=>{c.papel=$('#c_papel').value;c.letra=$('#c_letra').value;try{localStorage.setItem('tp_autoprint',$('#c_auto').value)}catch(e){}};
   $('#svImp').onclick=()=>{leerImp();guardar('Impresora guardada',async()=>{})};
   $('#tprueba').onclick=()=>{leerImp();const t=today();ticketModal({prueba:true,num:'PRUEBA',fecha:t,hora:nowT(),pago:'Efectivo',recibido:20000,cliente:'',anulada:false,total:9700,
